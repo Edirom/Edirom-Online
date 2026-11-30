@@ -195,6 +195,17 @@ Additional integrations (e.g. authentication via Keycloak) can be enabled by unc
 
 The Edirom Online allows you to navigate through different sources and the edition in parallel with the concordance navigator. To achive this, a concordance of the corresponding measures from different sources must be added as a `concordance` element to the edition file. See the [example](https://git.uni-paderborn.de/wega/klarinettenquintett-edirom/-/blob/main/edition/edition.xml?ref_type=heads#L148) in the clarinet quintet edition data.
 
+### Language-dependent concordances
+
+To make a concordance language-dependent, add an `xml:lang` attribute to the `concordance`, `group` or `connection` elements. Elements without `xml:lang` are shown in every language; elements with `xml:lang` only if it matches the language of the Edirom Online.
+
+If a connection exists in several languages, give each variant a `sameAs` attribute pointing to the `xml:id` of the same connection. All variants then share one ID, so a link to a connection works in every language. The `plist` of the variants may differ, e.g. if a language variant refers to other measures.
+
+```xml
+<connection xml:id="c1" xml:lang="de" name="Takt 1" plist="source1.xml#measure_1 source2.xml#measure_1"/>
+<connection xml:lang="en" sameAs="#c1" name="Bar 1" plist="source1.xml#measure_1 source2.xml#measure_1a"/>
+```
+
 ## Examples of Edirom editions
 
 The following examples might help you to think about the structure and content of your edition.
