@@ -37,7 +37,7 @@ The Edirom idea was born in 2004 at [Musikwissenschaftliches Seminar Detmold/Pad
 
 The Edirom Online software is developed as a web application consisting of a [backend module](https://github.com/Edirom/Edirom-Online-Backend.git) (written in XQuery and deployed in [eXist-db]) and a [frontend module](https://github.com/Edirom/Edirom-Online-Frontend.git) (written in JavaScript and delpoyed in [nginx]). The backend/frontend modularization was introduced in April 2025 and led to a different setup routine. The present repository contains configuration for building the Edirom Online environment with Docker.
 
-On smartphones and tablets, Edirom Online opens as [Edirom Mobile], an interface for touch screens like smartphones and tablets.
+On smartphones and tablets, Edirom Online opens as [Edirom Mobile], an interface made for touch screens.
 
 ### Showcases
 
@@ -75,7 +75,7 @@ The digital edition of Webers Freischütz was developed by the project "[Freisch
 
 **Edirom Mobile**
 
-Edirom offers a dedicated UI for mobile devices that makes it possible to work with digital edition on smartphones and tablets.
+Edirom offers a dedicated UI for mobile devices that makes it possible to work with digital editions on smartphones and tablets.
 
 <img src="./docs/images/EdiromOnline_EdiromMobile.png" width="50%">
 

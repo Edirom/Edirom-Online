@@ -6,7 +6,6 @@
 - [How it differs from the desktop interface](#how-it-differs-from-the-desktop-interface)
 - [Setup](#setup)
 - [Edition preferences](#edition-preferences)
-- [Troubleshooting](#troubleshooting)
 
 ## What it is
 
@@ -16,7 +15,7 @@ With QR codes in the printed volumes (as in the Korngold Werkausgabe), Edirom Mo
 
 ## Using it
 
-Phones and tablets are forwarded from Edirom Online to Edirom Mobile automatically. All other devices get the desktop interface. Add `ui=mobile` or `ui=desktop` to the URL to choose the interface regardless of the device, e.g. `http://localhost:8089/?ui=mobile`. Each UI also has a dedticated button that allows the manual switch between them.
+Phones and tablets are forwarded from Edirom Online to Edirom Mobile automatically. All other devices get the desktop interface. Add `ui=mobile` or `ui=desktop` to the URL to choose the interface regardless of the device, e.g. `http://localhost:8089/?ui=mobile`. Each UI also has a dedicated button that allows the manual switch between them.
 
 **Reading an edition**
 
@@ -54,7 +53,7 @@ Edirom Mobile reads the backend URL and the WebSocket server URL from the `confi
 
 The labels of Edirom Mobile (keys `mobile.*`) come from the language files of the Backend. Use matching versions of Frontend and Backend.
 
-For the URL parameters, the colour theme and development, see the [Edirom Mobile README](https://github.com/Edirom/edirom-mobile#readme).
+For the URL parameters and development, see the [Edirom Mobile README](https://github.com/Edirom/edirom-mobile#readme).
 
 ## Edition preferences
 
@@ -74,4 +73,10 @@ Edirom Mobile reads options from the `web-components` section of the [preference
 </web-components>
 ```
 
-Codes that contain a document URI (`xmldb:exist://…`) or a link to Edirom Mobile itself are accepted without `qr_regex`. How other codes are handled is described in the [README](https://github.com/Edirom/edirom-mobile#what-a-scanned-qr-code-does).
+### What a scanned QR code does
+
+- A **document URI** (`xmldb:exist://…`) opens the document.
+- A **link to Edirom Mobile itself** changes the edition, the work and the concordance connection in place. The invite QR code of a Connected Workspace session works this way: the scanning device joins the session.
+- Any **other web address** is asked once whether it is a short link. If the server answers with the address it stands for, that one is opened; otherwise the address is opened as it is.
+
+The first two are accepted without `qr_regex`. How a short-link server has to answer is described in the [Edirom Mobile README](https://github.com/Edirom/edirom-mobile#what-a-scanned-qr-code-does).
