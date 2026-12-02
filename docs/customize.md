@@ -1,6 +1,5 @@
 # Customize Edirom Online and content
 
-- [Customize Edirom Online and content](#customize-edirom-online-and-content)
 - [Customize Edirom Online](#customize-edirom-online)
   - [Set annotation window layout](#set-annotation-window-layout)
   - [Add custom CSS](#add-custom-css)
