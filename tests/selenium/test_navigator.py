@@ -269,16 +269,16 @@ class TestNavigator:
             message="Navigator panel not visible."
         )
 
-        # ExtJS renders the west resize handle as a div with class x-resizable-handle-west
-        try:
-            handle = driver.find_element(
-                By.CSS_SELECTOR, "#navigator .x-resizable-handle-west"
-            )
-        except Exception:
-            pytest.skip(
-                "West resize handle not found — ExtJS may render it differently "
-                "in this version. Check #navigator .x-resizable-handle-* classes."
-            )
+        # ExtJS renders the west resize handle as a div with class x-resizable-handle-west.
+        # A missing handle means the Navigator can no longer be resized: fail, don't skip.
+        handles = driver.find_elements(
+            By.CSS_SELECTOR, "#navigator .x-resizable-handle-west"
+        )
+        assert handles, (
+            "West resize handle not found (#navigator .x-resizable-handle-west). "
+            "The Navigator can no longer be resized from its left side."
+        )
+        handle = handles[0]
 
         width_before = navigator_el.size["width"]
 
