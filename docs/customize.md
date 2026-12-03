@@ -176,6 +176,10 @@ These xmldb-uris are generally used by Edirom Online to open contents.
 * Link to Edirom Online setting the active edition `http://localhost:8080/exist/apps/EdiromOnline?edition=[EDITION-ID]`
 * Link to Edirom Online setting the active work `http://localhost:8080/exist/apps/EdiromOnline?work=[WORK-ID]` This will automatically also set the `activeEdition`.
 
+**Link to Edirom Online choosing the interface**
+* Phones and tablets are forwarded to [Edirom Mobile](edirom-mobile.md) automatically. To choose the interface regardless of the device, add `ui=mobile` or `ui=desktop`, e.g.: `http://localhost:8080/exist/apps/EdiromOnline/?ui=mobile&edition=[EDITION-ID]`
+* The parameters `edition`, `work`, `connection`, `lang` and `uri` are understood by both interfaces.
+
 **Link to Edirom Online opening a specified window/object**
 * In addition to the above 'link to Edirom Online' use the `uri` parameter to supply a xmldb-uri ([see above](#Links-to-xml-in-the-exist-database)) to the database content that should be opened in Edirom Online, e.g.: `http://localhost:8080/exist/apps/EdiromOnline/?uri=xmldb:exist:///db/apps/contents/audioSources/freidi-recording_Janowski1994.xml`
 * Edirom Online will open the objects in their respective default view and window size.

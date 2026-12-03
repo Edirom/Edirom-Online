@@ -191,6 +191,8 @@ Additional integrations (e.g. authentication via Keycloak) can be enabled by unc
 </web-components>
 ```
 
+[Edirom Mobile](edirom-mobile.md#edition-preferences) reads its options (QR code scanner) from the same section.
+
 ## Concordances
 
 The Edirom Online allows you to navigate through different sources and the edition in parallel with the concordance navigator. To achive this, a concordance of the corresponding measures from different sources must be added as a `concordance` element to the edition file. See the [example](https://git.uni-paderborn.de/wega/klarinettenquintett-edirom/-/blob/main/edition/edition.xml?ref_type=heads#L148) in the clarinet quintet edition data.

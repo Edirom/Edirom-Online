@@ -37,6 +37,8 @@ The Edirom idea was born in 2004 at [Musikwissenschaftliches Seminar Detmold/Pad
 
 The Edirom Online software is developed as a web application consisting of a [backend module](https://github.com/Edirom/Edirom-Online-Backend.git) (written in XQuery and deployed in [eXist-db]) and a [frontend module](https://github.com/Edirom/Edirom-Online-Frontend.git) (written in JavaScript and delpoyed in [nginx]). The backend/frontend modularization was introduced in April 2025 and led to a different setup routine. The present repository contains configuration for building the Edirom Online environment with Docker.
 
+On smartphones and tablets, Edirom Online opens as [Edirom Mobile], an interface made for touch screens.
+
 ### Showcases
 
 To get some practical insights, look at these projects and editions that already use Edirom Online.
@@ -68,7 +70,14 @@ The digital edition of Webers Freischütz was developed by the project "[Freisch
 - code of [Bargheer: Edirom Online]
 - data of [Bargheer: Edition]
 
-  <img src="./docs/images/EdiromOnline_BargheerFiedellieder_2013.jpg" width="80%">
+<img src="./docs/images/EdiromOnline_BargheerFiedellieder_2013.jpg" width="80%">
+
+
+**Edirom Mobile**
+
+Edirom offers a dedicated UI for mobile devices that makes it possible to work with digital editions on smartphones and tablets.
+
+<img src="./docs/images/EdiromOnline_EdiromMobile.png" width="50%">
 
 ### Installation
 
@@ -294,6 +303,7 @@ Some useful information regarding documentation is captured in the [docs] folder
 - [Data creation workflow] for the Edirom Online
 - [MEI Taxonomies Support] in Edirom Online
 - [Connected Workspace] for using Edirom Online on several devices at once
+- [Edirom Mobile] for using Edirom Online on smartphones and tablets
 
 ## Dependencies
 
@@ -376,6 +386,7 @@ Edirom Online is released to the public under the terms of the [GNU GPL v.3] ope
 [Manual setup]: docs/setup.md
 [Data creation workflow]: docs/data-creation-workflow.md
 [Connected Workspace]: docs/connected-workspace.md
+[Edirom Mobile]: docs/edirom-mobile.md
 [MEI Taxonomies Support]: docs/mei-taxonomies-support.md
 [Ext JS]: https://www.sencha.com/products/extjs
 [Raphaël]: http://raphaeljs.com
