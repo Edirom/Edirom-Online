@@ -197,14 +197,24 @@ The Edirom Online allows you to navigate through different sources and the editi
 
 ### Language-dependent concordances
 
-To make a concordance language-dependent, add an `xml:lang` attribute to the `concordance`, `group` or `connection` elements. Elements without `xml:lang` are shown in every language; elements with `xml:lang` only if it matches the language of the Edirom Online.
+To make a concordance language-dependent, add an `xml:lang` attribute to the `concordance`, `group` or `connection` elements. Elements without `xml:lang` are shown in every language; elements with `xml:lang` only if it matches the language of the Edirom Online exactly (`de-DE` does not match `de`).
 
-If a connection exists in several languages, give each variant a `sameAs` attribute pointing to the `xml:id` of the same connection. All variants then share one ID, so a link to a connection works in every language. The `plist` of the variants may differ, e.g. if a language variant refers to other measures.
+If a connection exists in several languages, give each variant a `sameAs` attribute pointing to the `xml:id` of the same connection. Referencing an ID required the `#` (`sameAs="#c1"`, not `sameAs="c1"`). All variants then share one ID, so a link to a connection works in every language. The `plist` of the variants may differ, e.g. if a language variant refers to other measures.
 
 ```xml
 <connection xml:id="c1" xml:lang="de" name="Takt 1" plist="source1.xml#measure_1 source2.xml#measure_1"/>
 <connection xml:lang="en" sameAs="#c1" name="Bar 1" plist="source1.xml#measure_1 source2.xml#measure_1a"/>
 ```
+
+If a connection only makes sense in one language (e.g. a page of a bilingual printed volume that has a QR code but no content for the other language), model it in the other language anyway, with an empty `plist`. Depending on the `skip-empty-connections` setting of the concordance navigator, the connection is then skipped or shown as empty, instead of the link failing.
+
+```xml
+<connection xml:id="c3" xml:lang="de" name="Seite 3" plist="source1.xml#measure_12"/>
+<connection xml:lang="en" sameAs="#c3" name="Page 3" plist=""/>
+```
+
+> [!NOTE]
+> The paths in these examples are shortened. In real data, `plist` needs full URIs (`xmldb:exist:///db/apps/…/source1.xml#measure_1`), as in the clarinet quintet example linked above.
 
 ## Examples of Edirom editions
 
