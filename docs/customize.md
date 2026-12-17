@@ -1,20 +1,21 @@
 # Customize Edirom Online and content
 
 - [Customize Edirom Online](#customize-edirom-online)
-  * [Set annotation window layout](#set-annotation-window-layout)
-  * [Add custom CSS](#add-custom-css)
-  * [Inject custom JavaScript](#inject-custom-javascript)
-  * [Set image server](#set-image-server)
-  * [Customize topbar](#customize-topbar)
-  * [Set a welcome window](#set-a-welcome-window)
+  - [Set annotation window layout](#set-annotation-window-layout)
+  - [Add custom CSS](#add-custom-css)
+  - [Inject custom JavaScript](#inject-custom-javascript)
+  - [Set image server](#set-image-server)
+    - [Enable Keycloak-protected images](#enable-keycloak-protected-images)
+  - [Customize topbar](#customize-topbar)
+  - [Set a welcome window](#set-a-welcome-window)
 - [Customize content](#customize-content)
-  * [Table of content](#table-of-contents)
-  * [SVG overlays](#svg-overlays)
-  * [Windows](#windows)
+  - [Table of content](#table-of-content)
+  - [SVG overlays](#svg-overlays)
+  - [Windows](#windows)
 - [Links](#links)
-  * [Links to XML in the eXist-database](#links-to-xml-in-the-exist-database)
-  * [Links from outside Edirom Online](#links-from-outside-edirom-online)
-  * [JS](#js)
+  - [Links to XML in the eXist-database](#links-to-xml-in-the-exist-database)
+  - [Links from outside Edirom Online](#links-from-outside-edirom-online)
+  - [JS](#js)
     
 
 # Customize Edirom Online
@@ -45,16 +46,46 @@ For this to work, make sure that:
 **switch the image server** from digilib to openseadragon (IIIF), using predefined [preferences]
 * `<entry key="image_server" value="openseadragon"/>`
 
+### Enable Keycloak-protected images
+
+To load images protected by Keycloak authentication, enable the `edirom-keycloak-handler` web component in the `prefs.xml` file in your data directory. Uncomment the `<web-components>` section or add the following snippet and replace the example values with your configuration:
+
+```xml
+...
+<entries/>
+<web-components>
+    <web-component key="edirom_keycloak_handler">
+        <option key="url" value="yourUrl" />
+        <option key="realm" value="realmName" />
+        <option key="client_id" value="resourceName" />
+        <option key="script"
+            value="resources/js/edirom-keycloak-handler/keycloak-handler.js" />
+    </web-component>
+</web-components>
+...
+```
+
 ## Customize topbar
+The top bar and the task bar are provided by the web component [`<edirom-desktop>`](https://github.com/Edirom/edirom-desktop).
+
 change the **logo** of the edition
-* edit [`app/view/desktop/TopBar.js`](https://github.com/Edirom/Edirom-Online/blob/f8abab67bd86cb055859be8fdb9965602477e854/app/view/desktop/TopBar.js#L72)
-* then edit [`Edirom-Online/packages/eoTheme/sass/var/button/Button.scss`](https://github.com/Edirom/Edirom-Online/blob/f8abab67bd86cb055859be8fdb9965602477e854/packages/eoTheme/sass/var/button/Button.scss#L215)
+* set the image path in `logo` in [`app/view/desktop/App.js`](https://github.com/Edirom/Edirom-Online-Frontend/blob/develop/app/view/desktop/App.js) of Edirom-Online-Frontend and rebuild the frontend
 
-de/activate **search**
-* un/comment [`Edirom-Online/app/view/desktop/TopBar.js`](https://github.com/Edirom/Edirom-Online/blob/f8abab67bd86cb055859be8fdb9965602477e854/app/view/desktop/TopBar.js#L84)
+**work switch**
+* shown automatically: hidden when the edition has no works, the title of the work for one work, a dropdown for several works
 
-de/activate **work switch**
-* un/comment [`Edirom-Online/app/view/desktop/TopBar.js`](https://github.com/Edirom/Edirom-Online/blob/f8abab67bd86cb055859be8fdb9965602477e854/app/view/desktop/TopBar.js#L82)
+**search**
+* the search field cannot be hidden by configuration at the moment
+
+change **colors and fonts** of the top bar and the task bar
+* set the CSS custom properties of `<edirom-desktop>` in a [custom CSS file](#add-custom-css), e.g.:
+  ```css
+  edirom-desktop {
+      --edirom-desktop-bar-background: #e0e0e0;
+      --edirom-desktop-font: 14px/1.4 "Source Sans 3", sans-serif;
+  }
+  ```
+* all custom properties are listed in the [styling section of the edirom-desktop README](https://github.com/Edirom/edirom-desktop#styling)
 
 ## Set a welcome window
 **define** a welcome window, using predefined [preferences]

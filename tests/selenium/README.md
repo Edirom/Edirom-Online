@@ -4,11 +4,16 @@ Automated browser tests for Edirom Online. Selenium drives a real Chrome browser
 
 ## Prerequisites
 
-1. **Docker running** — the app must be reachable at http://localhost:8089:
+1. **Docker running** — the app must be reachable at http://localhost:8089.
+   The tests target the current `develop` state of Frontend and Backend:
    ```bash
    cd /Edirom-Online
-   docker compose up -d
+   FE_BRANCH=develop BE_BRANCH=develop docker compose up --build -d
    ```
+   Use `--build` whenever you want to test a newer state: Docker reuses
+   existing images, so without it you keep testing whatever version was built
+   last. The tests require Edirom Online v1.4.0 or later (the Navigator is a
+   web component since then).
 
 2. **Python packages** (once):
    ```bash
@@ -47,11 +52,23 @@ test_startpage.py::TestStartPage::test_no_javascript_errors FAILED
 
 ## Headless mode
 
-The browser opens visibly by default. To run headless (e.g. in CI), uncomment
-the headless line in `conftest.py`:
-```python
-chrome_options.add_argument("--headless")
+The browser opens visibly by default. To run headless (e.g. in CI), set the
+`HEADLESS` environment variable:
+```bash
+HEADLESS=1 pytest -v
 ```
+
+## GitHub Action
+
+The tests run automatically for every pull request in
+[Edirom-Online-Frontend](https://github.com/Edirom/Edirom-Online-Frontend)
+(workflow `.github/workflows/selenium.yml` there). The workflow builds the
+frontend from the pull request branch and the backend from `develop`, deploys
+EditionExample v0.2.1 via `backend/autodeploy/`, and runs this test suite (from
+`develop` of this repository). The HTML report is attached to the workflow run.
+
+This means: a change to the tests on `develop` here takes effect in all
+following frontend pull requests.
 
 ## File structure
 

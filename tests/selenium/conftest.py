@@ -17,7 +17,7 @@ edition must already be deployed in your local eXist-db (i.e. listed in
 EDITION_XAR in docker-compose.yml or loaded manually).
 
 Available profiles:
-  edirom_edition_example          — EditionExample v0.2.0 (default)
+  edirom_edition_example          — EditionExample v0.2.1 (default)
   edition-27830471                — Weber Klarinettenquintett op. 34 v1.1.1
 -------------------------------------------------------------------------------
 """
@@ -90,8 +90,10 @@ def driver():
     chrome_options = Options()
 
     # Run in visible mode so you can WATCH what Selenium is doing.
-    # Once tests are stable, you can enable headless mode by uncommenting this line:
-    # chrome_options.add_argument("--headless")
+    # Set HEADLESS=1 to run without a browser window (e.g. in CI):
+    #   HEADLESS=1 pytest -v
+    if os.environ.get("HEADLESS", "").lower() in ("1", "true", "yes"):
+        chrome_options.add_argument("--headless=new")
 
     chrome_options.add_argument("--window-size=1920,1080")
     chrome_options.add_argument("--no-sandbox")
@@ -114,6 +116,6 @@ def wait(driver):
     Use this when you need to wait for something specific to happen.
 
     Example in a test:
-        wait.until(EC.presence_of_element_located((By.ID, "ediromTaskbar")))
+        wait.until(EC.presence_of_element_located((By.ID, "navigator")))
     """
     return WebDriverWait(driver, DEFAULT_TIMEOUT)
