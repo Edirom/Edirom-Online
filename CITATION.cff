@@ -46,10 +46,10 @@ authors:
     orcid: https://orcid.org/0000-0001-5545-2088
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.23062504
+    value: 10.5281/zenodo.25332981
     description: Edirom Online
 repository-code: 'https://github.com/Edirom/Edirom-Online'
-commit: 88eb8c7c0f31c53af417fab8acbdb04bb1333569
+commit: 5edccb616af0985396b8d74d433800ab4241ec50
 abstract: >-
   Edirom Online is a software for the presentation and
   analysis of critical musical editions in a digital format,
@@ -63,5 +63,5 @@ abstract: >-
   music and adding audio and even film within a single
   edition.
 license: GPL-3.0
-version: v2.5.0
-date-released: 2026-09-30
+version: v2.6.0
+date-released: 2026-12-17
