@@ -40,7 +40,7 @@ The [Edition Example](https://github.com/Edirom/EditionExample) runs this call f
 | `manifestationList/manifestation/identifier[@type='siglum']` | `mods:identifier type="siglum"`; a siglum starting with `Ms` gives the structure type `manuscript`, with `Pr` or `Dr` `print` |
 | `manifestation/identifier` with a RISM library siglum as `@type`, e.g. `<identifier type="D-KA">Mus. Hs. 1295b</identifier>` | `mods:physicalLocation` and `mods:shelfLocator` |
 | `facsimile/surface/graphic/@target` (IIIF image base URL) | one file per image in the file groups `DEFAULT`, `MAX`, `THUMBS`; one page in `structMap TYPE="PHYSICAL"` |
-| `zone` referenced by `measure/@facs` | one measure in `structMap TYPE="MUSICAL"` with the zone as `mets:area COORDS` and the `@xml:id` of the measure in the MEI file |
+| `zone` referenced by `measure/@facs` | one measure in `structMap TYPE="MUSICAL"` with the zone as `mets:area COORDS` and the `@xml:id` of the measure in the MEI file; a measure with several zones (`facs="#zone1 #zone2"`, e.g. split across systems or pages) gets one `mets:area` per zone, each with the image of its page |
 | work file: `work/title[@type='uniform']`, `work/composer/persName`, `work/perfMedium//perfRes` | `mods:titleInfo type="uniform"`, `mods:name` (role `cmp`, GND from `@auth.uri` + `@codedval`), `mods:tableOfContents type="perfRes"` |
 
 ## Opening the result in the DFG-Viewer
