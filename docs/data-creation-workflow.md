@@ -12,6 +12,7 @@
   - [Annotations](#annotations)
   - [Preferences](#preferences)
   - [Concordances](#concordances)
+  - [Export to METS/MODS](#export-to-metsmods)
   - [Examples of Edirom editions](#examples-of-edirom-editions)
 
 The description of how to [setup](docs/setup.md) Edirom Online on a local machine assumes that you already have a data package.
@@ -215,6 +216,10 @@ If a connection only makes sense in one language (e.g. a page of a bilingual pri
 
 > [!NOTE]
 > The paths in these examples are shortened. In real data, `plist` needs full URIs (`xmldb:exist:///db/apps/…/source1.xml#measure_1`), as in the clarinet quintet example linked above.
+
+## Export to METS/MODS
+
+To make a source available in library viewers such as the DFG-Viewer, you can export it from MEI to METS/MODS. This is an additional file; Edirom Online itself keeps using the MEI source. See [Export of a source to METS/MODS](mets-mods-export.md).
 
 ## Examples of Edirom editions
 
