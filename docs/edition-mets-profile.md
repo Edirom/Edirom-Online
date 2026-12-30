@@ -5,7 +5,10 @@ An Edirom edition consists of many files: the edition file, works, sources, edit
 > [!NOTE]
 > Profile version 0.1, a draft. Edirom Online does not read `mets.xml` yet; editions without it keep working. Planned: the backend reads the title and the list of works from `mets.xml` if present and falls back to the edition file otherwise (https://github.com/Edirom/Edirom-Online/issues/685).
 
-Reference: [`mets.xml` of the Edition Example](https://github.com/Edirom/EditionExample/blob/develop/mets.xml).
+Examples:
+
+- [`mets.xml` of the Edition Example](https://github.com/Edirom/EditionExample/blob/develop/mets.xml) – several works, METS files of sources (layer A), 3D files; English labels
+- [`mets.xml` of the Bargheer edition](https://github.com/Edirom/Bargheer-Edition/blob/develop/mets.xml) – one work, navigator categories as sections, recordings, DOI, different roles; German labels
 
 ## What goes where
 
@@ -36,14 +39,25 @@ One `mets:dmdSec` with `ID="DMD_EDITION"` containing MODS:
 | Information | MODS | Required |
 |---|---|---|
 | title | `mods:titleInfo/mods:title` | yes |
-| editors | one `mods:name type="personal"` per person: `mods:namePart type="family"` and `type="given"`, `mods:displayForm` („Family, Given“), `mods:nameIdentifier type="orcid"` (full ORCID URL), `mods:role/mods:roleTerm authority="marcrelator" type="code"` with `edt` | yes |
+| editors and other contributors | one `mods:name type="personal"` per person: `mods:namePart type="family"` and `type="given"`, `mods:displayForm` („Family, Given“), `mods:nameIdentifier type="orcid"` (full ORCID URL) if available, `mods:role/mods:roleTerm authority="marcrelator" type="code"` with the role (see below) | yes, at least one `edt` |
 | type | `mods:typeOfResource` `mixed material` | yes |
-| release date, version | `mods:originInfo/mods:dateIssued encoding="w3cdtf"`, `mods:originInfo/mods:edition` | yes |
-| abstract | `mods:abstract` | no |
+| publisher | `mods:originInfo/mods:publisher` | no |
+| release date, version | `mods:originInfo/mods:dateIssued encoding="w3cdtf"`, `mods:originInfo/mods:edition` – the latest release | yes |
+| language of the edition | `mods:language/mods:languageTerm authority="iso639-2b" type="code"`, e.g. `ger` | no |
+| abstract | `mods:abstract`, with `lang` (ISO 639-2b) if it is not in English | no |
 | licence | `mods:accessCondition type="use and reproduction"` with the licence name as text and the licence URL in `xlink:href` | yes |
-| repository or website | `mods:location/mods:url usage="primary"` | no |
+| DOI | `mods:identifier type="doi"`, without `https://doi.org/`; preferably the DOI that represents all versions (e.g. the Zenodo concept DOI) | no |
+| website, repository | `mods:location/mods:url`: the main address with `usage="primary"`, further ones with a `displayLabel`, e.g. `displayLabel="Repository"` | no |
 
-The editors are listed in the same order as in `CITATION.cff`.
+Roles (codes from the [MARC relator list](https://www.loc.gov/marc/relators/relaterm.html)):
+
+| Code | Role | Example |
+|---|---|---|
+| `edt` | editor | the editors named in the edition |
+| `mrk` | markup editor | encoding of the sources in MEI |
+| `ctb` | contributor | technical support, maintenance of the data |
+
+The people are listed in the same order as in `CITATION.cff`.
 
 ```xml
 <mods:name type="personal">
@@ -66,23 +80,31 @@ Every file of the edition is listed once, in one of these file groups:
 | `SOURCE` | sources (MEI) |
 | `EDITION` | editions, i.e. edited scores or texts (MEI, TEI) |
 | `TEXT` | other texts: introductions, source descriptions, start window (TEI, HTML) |
-| `RECORDING` | recordings (MEI) |
+| `RECORDING` | recordings: MEI files and audio files (e.g. mp3, ogg) |
 | `3D` | 3D models (X3D) |
 
 Each `mets:file` has an `ID`, a `MIMETYPE` and one `mets:FLocat LOCTYPE="URL"` whose `xlink:href` is the path **relative to the root of the edition**, e.g. `content/sources/edirom_source_….xml`.
+
+Texts that are only reached through links in other texts are listed here as well, even if they do not appear in the structure.
 
 Images are not listed: they are referenced from the MEI files and often lie on an external IIIF server.
 
 ### Structure (`structMap TYPE="LOGICAL"`)
 
 ```
-div TYPE="edition"   (DMDID="DMD_EDITION", fptr to the EDIROM-CONFIG files)
-└── div TYPE="work"  (one per work, fptr to the work file)
-    └── div TYPE="source" | "edition" | "text" | "recording" | "3d"
+div TYPE="edition"          (DMDID="DMD_EDITION", fptr to the EDIROM-CONFIG files)
+└── div TYPE="work"         (one per work, fptr to the work file)
+    ├── div TYPE="section"  (optional: a category of the navigator)
+    │   └── div TYPE="source" | "edition" | "text" | "annotations" | "recording" | "3d"
+    └── div TYPE="source" | "edition" | "text" | "annotations" | "recording" | "3d"
 ```
 
-- The `LABEL` of a work is its uniform title, the `LABEL` of the other divisions is the label used in the navigator. METS labels are monolingual; use English.
-- `ORDER` follows the order in the navigator.
+- The structure follows the navigator. If the navigator has categories (e.g. „Quellen“, „Kritischer Bericht“), they can become `div TYPE="section"`.
+- `annotations` is a navigator entry that opens the work file as a list of annotations (e.g. „Variantenverzeichnis“).
+- A division can contain further divisions, e.g. the recordings presented in a text.
+- The `LABEL` of a work is its uniform title, the `LABEL` of the other divisions is the name used in the navigator. METS labels are monolingual: use English if the edition offers English, otherwise the language of the edition.
+- `ORDER` follows the order in which the navigator shows its entries (the order in the edition file).
+- Commented-out navigator entries are not included. Files that the navigator does not show are only listed in the `fileSec`.
 - A source with a METS file of its own (layer A) gets a `mets:mptr LOCTYPE="URL"` to that file, before its `mets:fptr`. Use an **absolute URL** (e.g. the raw URL on GitHub): the DFG-Viewer does not resolve a relative path against `mets.xml`.
 - A division can point to several files, e.g. a source and its TEI description.
 
@@ -97,7 +119,8 @@ div TYPE="edition"   (DMDID="DMD_EDITION", fptr to the EDIROM-CONFIG files)
 ## Checking the file
 
 - Validate against METS (http://www.loc.gov/standards/mets/mets.xsd) and MODS (http://www.loc.gov/standards/mods/mods.xsd).
-- Every `FILEID` points to a `mets:file`, every file is referenced from the `structMap`, and every path exists in the edition.
+- Every `FILEID` points to a `mets:file`, and every path exists in the edition.
+- Every file the navigator shows is referenced from the `structMap`.
 - Title, editors, licence and version agree with `CITATION.cff` and `repo.xml`. (Generating these files from `mets.xml` is planned, so that the information is kept in one place only.)
 
 ## Viewing it in the DFG-Viewer
